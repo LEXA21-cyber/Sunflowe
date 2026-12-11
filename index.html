@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untukmu, Matahari Kecilku 🌻</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sunflower: {
+                            gold: '#F4B41A',
+                            light: '#FFD166',
+                            amber: '#E09F15',
+                            brown: '#4A2C11',
+                            dark: '#2D1A0A',
+                            cream: '#FFFDF7',
+                            peach: '#FFE8D6'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Animations */
+        body {
+            background: linear-gradient(135deg, #FFFDF7 0%, #FFF3D1 45%, #FFE4B5 100%);
+            color: #4A2C11;
+            overflow-x: hidden;
+        }
+
+        /* Golden Hour Ambient Glow */
+        .golden-glow {
+            background: radial-gradient(circle at 50% 20%, rgba(255, 209, 102, 0.45) 0%, rgba(244, 180, 26, 0.1) 50%, transparent 80%);
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 253, 247, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(244, 180, 26, 0.35);
+            box-shadow: 0 12px 32px rgba(74, 44, 17, 0.08);
+        }
+
+        /* Vinyl Record Spin Animation */
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spinning {
+            animation: spinVinyl 8s linear infinite;
+        }
+        .vinyl-paused {
+            animation: spinVinyl 8s linear infinite;
+            animation-play-state: paused;
+        }
+
+        /* Equalizer Wave Animation */
+        @keyframes waveBounce {
+            0%, 100% { height: 6px; }
+            50% { height: 24px; }
+        }
+        .eq-bar {
+            width: 4px;
+            border-radius: 9999px;
+            background-color: #F4B41A;
+            transition: height 0.2s ease;
+        }
+        .playing .eq-bar:nth-child(1) { animation: waveBounce 0.7s ease-in-out infinite 0.1s; }
+        .playing .eq-bar:nth-child(2) { animation: waveBounce 0.5s ease-in-out infinite 0.3s; }
+        .playing .eq-bar:nth-child(3) { animation: waveBounce 0.8s ease-in-out infinite 0.2s; }
+        .playing .eq-bar:nth-child(4) { animation: waveBounce 0.6s ease-in-out infinite 0.4s; }
+        .playing .eq-bar:nth-child(5) { animation: waveBounce 0.75s ease-in-out infinite 0.15s; }
+
+        /* Polaroid Frame Styling */
+        .polaroid {
+            background: #FFFFFF;
+            padding: 12px 12px 36px 12px;
+            box-shadow: 0 10px 25px rgba(74, 44, 17, 0.12);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .polaroid:hover {
+            transform: scale(1.04) rotate(0deg) !important;
+            box-shadow: 0 20px 35px rgba(244, 180, 26, 0.3);
+            z-index: 20;
+        }
+
+        /* Interactive Sunflower Sway & Bloom */
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        .sunflower-sway {
+            transform-origin: bottom center;
+            animation: gentleSway 5s ease-in-out infinite;
+        }
+        .sunflower-bloom {
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .sunflower-bloom:active {
+            transform: scale(1.12);
+        }
+
+        /* Envelope Animation */
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Custom Range Slider for Audio */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(74, 44, 17, 0.15);
+            height: 6px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #F4B41A;
+            border: 2px solid #4A2C11;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-sunflower-gold selection:text-sunflower-brown">
+
+    <!-- Canvas Background untuk Kelopak Bunga Matahari Berguguran -->
+    <canvas id="petalsCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Notifikasi Toast Ramah (Pengganti alert) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 max-w-sm">
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-sunflower-gold flex items-start gap-3 shadow-xl">
+            <div class="bg-sunflower-gold/20 p-2 rounded-full text-sunflower-brown shrink-0">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h4 id="toastTitle" class="font-bold text-sm text-sunflower-brown">Info</h4>
+                <p id="toastMessage" class="text-xs text-sunflower-brown/80 mt-0.5 leading-relaxed"></p>
+            </div>
+            <button onclick="hideToast()" class="text-sunflower-brown/50 hover:text-sunflower-brown ml-auto">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Lightbox untuk Melihat Foto Lebih Jelas -->
+    <div id="photoModal" class="fixed inset-0 z-50 bg-sunflower-dark/80 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closePhotoModal()">
+        <div class="bg-white p-4 pb-8 rounded-2xl max-w-lg w-full shadow-2xl transform transition-all" onclick="event.stopPropagation()">
+            <div class="relative rounded-xl overflow-hidden bg-sunflower-cream aspect-[4/5]">
+                <img id="modalImg" src="" alt="Foto Kenangan" class="w-full h-full object-cover">
+            </div>
+            <div class="mt-4 text-center px-2">
+                <p id="modalCaption" class="font-serif italic text-2xl text-sunflower-brown font-semibold"></p>
+                <p id="modalSubcaption" class="text-xs text-sunflower-brown/70 mt-1"></p>
+            </div>
+            <button onclick="closePhotoModal()" class="mt-5 w-full py-2.5 rounded-xl bg-sunflower-gold text-sunflower-brown font-semibold text-sm hover:bg-sunflower-light transition">
+                Tutup Bingkai
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <main class="relative z-10 golden-glow">
+
+        <!-- HERO SECTION -->
+        <header class="min-h-screen flex flex-col items-center justify-center px-4 py-16 text-center max-w-4xl mx-auto">
+            <!-- Badge Atas -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-semibold tracking-wider uppercase text-sunflower-brown mb-6 shadow-sm">
+                <span>🌻</span>
+                <span>Sebuah Ruang Kecil Khusus Untukmu</span>
+            </div>
+
+            <!-- Ilustrasi Bunga Matahari Interaktif (SVG) -->
+            <div class="relative my-4 cursor-pointer group" onclick="bloomSunflower()" title="Klik bunga mataharinya!">
+                <div id="sunflowerAura" class="absolute inset-0 bg-sunflower-gold/30 rounded-full blur-2xl scale-75 group-hover:scale-110 transition-transform duration-700"></div>
+                <svg id="interactiveSunflower" class="w-44 h-44 sm:w-56 sm:h-56 sunflower-sway sunflower-bloom relative z-10 drop-shadow-xl" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Batang & Daun -->
+                    <path d="M100 110 Q96 155 100 195" stroke="#4D7C0F" stroke-width="7" fill="none" stroke-linecap="round"/>
+                    <path d="M98 155 Q65 140 58 160 Q75 172 98 162" fill="#65A30D"/>
+                    <path d="M102 145 Q135 130 142 150 Q125 162 102 152" fill="#4D7C0F"/>
+                    
+                    <!-- Kelopak Belakang -->
+                    <g id="backPetals" fill="#E09F15">
+                        <ellipse cx="100" cy="32" rx="11" ry="32" transform="rotate(15 100 95)"/>
+                        <ellipse cx="100" cy="32" rx="11" ry="32" transform="rotate(45 100 95)"/>
+                        <ellipse cx="100" cy="32" rx="11" ry="32" transform="rotate(75 100 95)"/>
+                        <ellipse cx="100" cy="32" rx="11" ry="32" transform="rotate(105 100 95)"/>
+                        <ellipse cx="100" cy="32" rx="11" ry="32" transform="rotate(135 100 95)"/>
+                        <ellipse cx="100" cy="32" rx="11" ry="32" transform="rotate(165 100 95)"/>
+                        <ellipse cx="100" cy="32" rx="11" ry="32" transform="rotate(195 100 95)"/>
+                        <ellipse cx="100" cy="32" rx="11" ry="32" transform="rotate(225 100 95)"/>
+                        <ellipse cx="100" cy="32" rx="11" ry="32" transform="rotate(255 100 95)"/>
+                        <ellipse cx="100" cy="32" rx="11" ry="32" transform="rotate(285 100 95)"/>
+                        <ellipse cx="100" cy="32" rx="11" ry="32" transform="rotate(315 100 95)"/>
+                        <ellipse cx="100" cy="32" rx="11" ry="32" transform="rotate(345 100 95)"/>
+                    </g>
+
+                    <!-- Kelopak Depan -->
+                    <g id="frontPetals" fill="#FFD166" stroke="#F4B41A" stroke-width="1">
+                        <ellipse cx="100" cy="30" rx="12" ry="34" transform="rotate(0 100 95)"/>
+                        <ellipse cx="100" cy="30" rx="12" ry="34" transform="rotate(30 100 95)"/>
+                        <ellipse cx="100" cy="30" rx="12" ry="34" transform="rotate(60 100 95)"/>
+                        <ellipse cx="100" cy="30" rx="12" ry="34" transform="rotate(90 100 95)"/>
+                        <ellipse cx="100" cy="30" rx="12" ry="34" transform="rotate(120 100 95)"/>
+                        <ellipse cx="100" cy="30" rx="12" ry="34" transform="rotate(150 100 95)"/>
+                        <ellipse cx="100" cy="30" rx="12" ry="34" transform="rotate(180 100 95)"/>
+                        <ellipse cx="100" cy="30" rx="12" ry="34" transform="rotate(210 100 95)"/>
+                        <ellipse cx="100" cy="30" rx="12" ry="34" transform="rotate(240 100 95)"/>
+                        <ellipse cx="100" cy="30" rx="12" ry="34" transform="rotate(270 100 95)"/>
+                        <ellipse cx="100" cy="30" rx="12" ry="34" transform="rotate(300 100 95)"/>
+                        <ellipse cx="100" cy="30" rx="12" ry="34" transform="rotate(330 100 95)"/>
+                    </g>
+
+                    <!-- Inti Bunga Matahari -->
+                    <circle cx="100" cy="95" r="30" fill="#4A2C11"/>
+                    <circle cx="100" cy="95" r="24" fill="#361E0A" stroke="#78471C" stroke-width="2" stroke-dasharray="3 3"/>
+                    <!-- Pola Biji -->
+                    <circle cx="92" cy="88" r="2" fill="#F4B41A" opacity="0.6"/>
+                    <circle cx="108" cy="88" r="2" fill="#F4B41A" opacity="0.6"/>
+                    <circle cx="100" cy="95" r="2.5" fill="#F4B41A" opacity="0.8"/>
+                    <circle cx="91" cy="102" r="2" fill="#F4B41A" opacity="0.6"/>
+                    <circle cx="109" cy="102" r="2" fill="#F4B41A" opacity="0.6"/>
+                </svg>
+                <span class="block text-xs font-medium text-sunflower-brown/70 mt-1 animate-pulse">✨ Klik bunganya untuk menabur kelopak cinta ✨</span>
+            </div>
+
+            <!-- Judul Utama -->
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-sunflower-brown leading-tight mt-2">
+                Untukmu, <span class="italic text-amber-600">Matahari Kecilku</span>
+            </h1>
+            
+            <p class="mt-5 text-base sm:text-lg text-sunflower-brown/85 max-w-xl leading-relaxed font-normal">
+                Seperti bunga matahari yang selalu mencari arah cahaya hangat setiap pagi, duniaku selalu menemukan alasannya untuk bersinar setiap kali melihat senyummu.
+            </p>
+
+            <!-- Tombol Navigasi Cepat -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <a href="#music-section" class="px-6 py-3 rounded-full bg-sunflower-brown text-sunflower-cream font-semibold text-sm shadow-lg hover:bg-sunflower-dark transition flex items-center gap-2">
+                    <i data-lucide="music" class="w-4 h-4 text-sunflower-gold"></i>
+                    Putar Lagu Favorit
+                </a>
+                <a href="#gallery-section" class="px-6 py-3 rounded-full glass-card text-sunflower-brown font-semibold text-sm hover:bg-white/90 transition flex items-center gap-2">
+                    <i data-lucide="camera" class="w-4 h-4 text-amber-600"></i>
+                    Lihat Potretmu
+                </a>
+            </div>
+        </header>
+
+        <!-- SECTION 1: PEMUTAR MUSIK ESTETIK (VINYL & PLAYLIST ARAB ROMANTIS) -->
+        <section id="music-section" class="py-16 px-4 max-w-4xl mx-auto">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                <!-- Dekorasi Sudut -->
+                <div class="absolute -top-12 -right-12 w-40 h-40 bg-sunflower-gold/20 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Melodi Untukmu</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sunflower-brown mt-1">Alunan Rindu & Cinta</h2>
+                    <p class="text-xs sm:text-sm text-sunflower-brown/75 mt-1">Dengarkan lagu-lagu indah ini sambil melihat setiap kenangan di halaman ini.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <!-- Kiri: Piringan Hitam (Vinyl) Animasi -->
+                    <div class="md:col-span-5 flex flex-col items-center justify-center">
+                        <div class="relative w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center">
+                            <!-- Piringan Hitam -->
+                            <div id="vinylDisc" class="w-full h-full rounded-full bg-gradient-to-tr from-neutral-900 via-neutral-800 to-neutral-900 shadow-2xl border-4 border-sunflower-brown/30 flex items-center justify-center relative vinyl-paused">
+                                <!-- Alur Vinyl -->
+                                <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full border border-white/10 flex items-center justify-center">
+                                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-white/10 flex items-center justify-center">
+                                        <!-- Label Tengah Bunga Matahari -->
+                                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-sunflower-light to-sunflower-gold border-4 border-sunflower-brown flex flex-col items-center justify-center text-center p-1 shadow-inner">
+                                            <span class="text-lg">🌻</span>
+                                            <span class="text-[8px] font-bold uppercase tracking-tighter text-sunflower-brown leading-none mt-0.5">Special Edition</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Lubang Tengah -->
+                                <div class="w-3 h-3 rounded-full bg-sunflower-cream border border-sunflower-brown absolute"></div>
+                            </div>
+                        </div>
+
+                        <!-- Equalizer Gelombang Suara -->
+                        <div id="visualizer" class="flex items-end justify-center gap-1.5 h-7 mt-5">
+                            <div class="eq-bar h-2"></div>
+                            <div class="eq-bar h-3"></div>
+                            <div class="eq-bar h-2"></div>
+                            <div class="eq-bar h-4"></div>
+                            <div class="eq-bar h-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Kanan: Kontrol Pemutar & Daftar Putar -->
+                    <div class="md:col-span-7 flex flex-col justify-between">
+                        <!-- Info Lagu Aktif -->
+                        <div class="text-center md:text-left">
+                            <span id="songBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-sunflower-gold/30 text-sunflower-brown text-[11px] font-semibold mb-2">Track 1 of 3</span>
+                            <h3 id="currentSongTitle" class="font-serif text-2xl sm:text-3xl font-bold text-sunflower-brown">Amarain (قمرين)</h3>
+                            <p id="currentSongArtist" class="text-sm font-medium text-amber-700">Amr Diab</p>
+                            <p id="currentSongQuote" class="text-xs italic text-sunflower-brown/75 mt-2 bg-white/50 p-2.5 rounded-xl border border-sunflower-gold/20">
+                                "Dua rembulan bersinar di malamku, namun cahayamu tetap yang paling meneduhkan."
+                            </p>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="mt-5">
+                            <input type="range" id="progressBar" value="0" min="0" max="100" class="w-full cursor-pointer">
+                            <div class="flex justify-between text-[11px] font-medium text-sunflower-brown/70 mt-1">
+                                <span id="currentTime">0:00</span>
+                                <span id="durationTime">0:00</span>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Kontrol Utama -->
+                        <div class="flex items-center justify-center md:justify-start gap-4 mt-4">
+                            <button onclick="prevSong()" class="p-3 rounded-full bg-white/80 hover:bg-sunflower-light text-sunflower-brown shadow-sm transition" title="Lagu Sebelumnya">
+                                <i data-lucide="skip-back" class="w-5 h-5"></i>
+                            </button>
+                            <button id="playPauseBtn" onclick="togglePlay()" class="p-4 rounded-full bg-sunflower-brown hover:bg-sunflower-dark text-sunflower-gold shadow-lg transform hover:scale-105 transition flex items-center justify-center" title="Putar / Jeda">
+                                <i id="playIcon" data-lucide="play" class="w-6 h-6 fill-current"></i>
+                            </button>
+                            <button onclick="nextSong()" class="p-3 rounded-full bg-white/80 hover:bg-sunflower-light text-sunflower-brown shadow-sm transition" title="Lagu Berikutnya">
+                                <i data-lucide="skip-forward" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+
+                        <!-- Daftar Putar (Playlist) -->
+                        <div class="mt-6 space-y-2">
+                            <p class="text-xs font-bold uppercase tracking-wider text-sunflower-brown/60 mb-2">Daftar Putar Spesial:</p>
+                            <div id="playlistContainer" class="space-y-2">
+                                <!-- Item playlist di-generate otomatis oleh JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================================================================
+                     PANDUAN FILE AUDIO UNTUK GITHUB PAGES:
+                     Letakkan 3 file MP3 di folder yang sama dengan index.html di GitHub kamu
+                     dengan nama file persis seperti di bawah ini:
+                     1. amarain.mp3      (Lagu Amr Diab - Amarain)
+                     2. hubbu-ganna.mp3  (Lagu Hubbu Ganna)
+                     3. hayati-arruh.mp3 (Lagu Fadl Chaker - Hayati Arruh)
+                ========================================================================== -->
+                <audio id="audioPlayer" preload="metadata"></audio>
+            </div>
+        </section>
+
+        <!-- SECTION 2: GALERI FOTO POLAROID ESTETIK -->
+        <section id="gallery-section" class="py-16 px-4 max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Galeri Matahari</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-sunflower-brown mt-1">Setiap Sudut Senyummu</h2>
+                <p class="text-sm text-sunflower-brown/80 mt-2">
+                    Klik pada bingkai foto untuk melihatnya lebih dekat.
+                </p>
+
+                <!-- Tombol Pratinjau Foto Lokal Sementara (Memudahkan user mengetes foto sebelum upload ke GitHub) -->
+                <div class="mt-4 inline-block">
+                    <label for="previewPhotoInput" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 hover:bg-sunflower-light border border-sunflower-gold/50 text-xs font-semibold text-sunflower-brown shadow-sm transition">
+                        <i data-lucide="image-plus" class="w-4 h-4 text-amber-600"></i>
+                        <span>Uji Coba Pasang Fotonya di Sini (Preview)</span>
+                    </label>
+                    <input type="file" id="previewPhotoInput" accept="image/*" multiple class="hidden" onchange="handlePreviewUpload(event)">
+                </div>
+            </div>
+
+            <!-- Grid Bingkai Foto Polaroid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 px-2 sm:px-6">
+                
+                <!-- FOTO 1 -->
+                <!-- GANTI SRC DI BAWAH DENGAN NAMA FILE FOTO DI GITHUB KAMU, MISAL: src="foto1.jpg" -->
+                <div class="polaroid rounded-xl cursor-pointer transform -rotate-2" onclick="openPhotoModal(this)">
+                    <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-sunflower-peach relative">
+                        <img id="photo-1" 
+                             src="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x750/FFD166/4A2C11?text=Foto+1+Kamu+%F0%9F%8C%BB'"
+                             alt="Potret Pertama" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="mt-4 text-center">
+                        <p class="font-serif italic text-xl font-bold text-sunflower-brown">Cahaya Paling Hangat</p>
+                        <p class="text-[11px] text-sunflower-brown/60 mt-0.5">Senyum yang selalu berhasil memperbaiki hariku</p>
+                    </div>
+                </div>
+
+                <!-- FOTO 2 -->
+                <!-- GANTI SRC DI BAWAH DENGAN NAMA FILE FOTO DI GITHUB KAMU, MISAL: src="foto2.jpg" -->
+                <div class="polaroid rounded-xl cursor-pointer transform rotate-2 sm:translate-y-4" onclick="openPhotoModal(this)">
+                    <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-sunflower-peach relative">
+                        <img id="photo-2" 
+                             src="https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x750/F4B41A/4A2C11?text=Foto+2+Kamu+%E2%9C%A8'"
+                             alt="Potret Kedua" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="mt-4 text-center">
+                        <p class="font-serif italic text-xl font-bold text-sunflower-brown">Indah Tanpa Alasan</p>
+                        <p class="text-[11px] text-sunflower-brown/60 mt-0.5">Bahkan bunga matahari pun iri melihat pesonamu</p>
+                    </div>
+                </div>
+
+                <!-- FOTO 3 -->
+                <!-- GANTI SRC DI BAWAH DENGAN NAMA FILE FOTO DI GITHUB KAMU, MISAL: src="foto3.jpg" -->
+                <div class="polaroid rounded-xl cursor-pointer transform -rotate-1 sm:col-span-2 lg:col-span-1 max-w-sm mx-auto w-full" onclick="openPhotoModal(this)">
+                    <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-sunflower-peach relative">
+                        <img id="photo-3" 
+                             src="https://images.unsplash.com/photo-1551298370-9d3d53740c72?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x750/FFE8D6/4A2C11?text=Foto+3+Kamu+%F0%9F%92%9B'"
+                             alt="Potret Ketiga" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="mt-4 text-center">
+                        <p class="font-serif italic text-xl font-bold text-sunflower-brown">Semesta Favoritku</p>
+                        <p class="text-[11px] text-sunflower-brown/60 mt-0.5">Tempat di mana semua rasa lelahku pulang</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: KELOPAK ALASAN INTERAKTIF (KLIK UNTUK MEMBUKA PESAN) -->
+        <section class="py-16 px-4 max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Kelopak Rahasia</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sunflower-brown mt-1">Kenapa Kamu Begitu Spesial?</h2>
+                <p class="text-xs sm:text-sm text-sunflower-brown/75 mt-1">Sentuh setiap kartu kelopak di bawah ini untuk membuka pesan kecil di baliknya.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="reasonsGrid">
+                <!-- Kartu interaktif di-render oleh JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 4: AMPLOP SURAT ROMANTIS INTERAKTIF -->
+        <section class="py-16 px-4 max-w-2xl mx-auto text-center">
+            <div class="glass-card rounded-3xl p-6 sm:p-10">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-sunflower-gold/25 text-sunflower-brown mb-4">
+                    <i data-lucide="mail-heart" class="w-7 h-7 text-amber-700"></i>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sunflower-brown">Sepucuk Surat Untukmu</h2>
+                <p class="text-xs sm:text-sm text-sunflower-brown/75 mt-1 mb-6">Klik tombol di bawah untuk membuka isi surat yang kutulis khusus untukmu.</p>
+
+                <button id="toggleLetterBtn" onclick="toggleLetter()" class="px-6 py-3 rounded-full bg-sunflower-gold hover:bg-sunflower-amber text-sunflower-brown font-bold text-sm shadow-md transition inline-flex items-center gap-2">
+                    <i data-lucide="envelope-open" class="w-4 h-4"></i>
+                    <span id="letterBtnText">Buka Amplop Surat</span>
+                </button>
+
+                <!-- Isi Surat Tersembunyi -->
+                <div id="letterContent" class="hidden mt-8 text-left bg-white/90 p-6 sm:p-8 rounded-2xl border border-sunflower-gold/40 shadow-inner transition-all duration-500">
+                    <p class="font-serif italic text-xl text-sunflower-brown font-semibold mb-4">Hai, Matahari Kecilku...</p>
+                    <div class="space-y-3 text-sm sm:text-base text-sunflower-brown/90 leading-relaxed">
+                        <p>
+                            Mungkin aku tidak selalu pandai merangkai kata-kata yang megah setiap hari. Tapi lewat halaman kecil ini, aku cuma mau kamu tahu betapa berartinya kehadiranmu di hidupku.
+                        </p>
+                        <p>
+                            Layaknya bunga matahari yang selalu setia menghadap ke arah sinar mentari, hatiku juga selalu menemukan jalan pulang kepadamu. Terima kasih sudah menjadi sosok yang begitu hangat, sabar, dan selalu membawa warna cerah di hari-hariku.
+                        </p>
+                        <p>
+                            Tetaplah bersinar seperti dirimu yang sekarang. Semoga lagu-lagu di atas bisa menemani harimu dan mengingatkanmu bahwa ada seseorang di sini yang selalu mengagumimu dalam diam maupun doa.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sunflower-gold/30 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-sunflower-brown/60">Dengan penuh rasa sayang,</p>
+                            <p class="font-serif italic text-lg font-bold text-sunflower-brown">Seseorang yang selalu mengagumimu 🌻</p>
+                        </div>
+                        <span class="text-2xl">💛</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-10 text-center px-4 border-t border-sunflower-brown/10 mt-8">
+            <p class="font-serif italic text-lg text-sunflower-brown">
+                "Wherever life plants you, bloom with grace — just like a sunflower."
+            </p>
+            <p class="text-xs text-sunflower-brown/60 mt-2">
+                Dibuat khusus dengan sepenuh hati • Untukmu 🌻
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Inisialisasi Ikon Lucide
+        lucide.createIcons();
+
+        // =========================================================================
+        // 1. KONFIGURASI LAGU & PEMUTAR MUSIK (PLAYLIST)
+        // =========================================================================
+        const playlist = [
+            {
+                title: "Amarain (قمرين)",
+                artist: "Amr Diab",
+                file: "amarain.mp3", // Nama file di GitHub repository
+                quote: "Dua rembulan bersinar di malamku, namun cahayamu tetap yang paling meneduhkan."
+            },
+            {
+                title: "Hubbu Ganna (حبه جنة)",
+                artist: "Sherine",
+                file: "hubbu-ganna.mp3", // Nama file di GitHub repository
+                quote: "Mencintaimu terasa seperti berada di taman surga yang penuh kedamaian."
+            },
+            {
+                title: "Hayati Arruh (حياة الروح)",
+                artist: "Fadl Chaker",
+                file: "hayati-arruh.mp3", // Nama file di GitHub repository
+                quote: "Kaulah napas bagi jiwaku, melodi terindah yang tak pernah bosan kudengar."
+            }
+        ];
+
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+
+        const audioPlayer = document.getElementById('audioPlayer');
+        const vinylDisc = document.getElementById('vinylDisc');
+        const visualizer = document.getElementById('visualizer');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const progressBar = document.getElementById('progressBar');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationTimeEl = document.getElementById('durationTime');
+        const playlistContainer = document.getElementById('playlistContainer');
+
+        // Render Daftar Putar
+        function renderPlaylist() {
+            playlistContainer.innerHTML = '';
+            playlist.forEach((song, index) => {
+                const isActive = index === currentTrackIndex;
+                const item = document.createElement('button');
+                item.onclick = () => selectSong(index);
+                item.className = `w-full text-left px-4 py-3 rounded-xl flex items-center justify-between transition ${
+                    isActive 
+                    ? 'bg-sunflower-gold/30 border border-sunflower-gold font-semibold text-sunflower-brown shadow-sm' 
+                    : 'bg-white/60 hover:bg-white/90 text-sunflower-brown/80 border border-transparent'
+                }`;
+                
+                item.innerHTML = `
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                            isActive ? 'bg-sunflower-brown text-sunflower-gold' : 'bg-sunflower-gold/20 text-sunflower-brown'
+                        }">
+                            ${isActive && isPlaying ? '♫' : index + 1}
+                        </span>
+                        <div class="truncate">
+                            <p class="text-sm truncate">${song.title}</p>
+                            <p class="text-[11px] opacity-75 truncate">${song.artist}</p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/70 text-sunflower-brown/70 shrink-0 ml-2">
+                        ${isActive ? (isPlaying ? 'Diputar' : 'Siap') : 'Pilih'}
+                    </span>
+                `;
+                playlistContainer.appendChild(item);
+            });
+        }
+
+        // Muat Lagu Berdasarkan Index
+        function loadSong(index) {
+            const song = playlist[index];
+            document.getElementById('songBadge').textContent = `Track ${index + 1} of ${playlist.length}`;
+            document.getElementById('currentSongTitle').textContent = song.title;
+            document.getElementById('currentSongArtist').textContent = song.artist;
+            document.getElementById('currentSongQuote').textContent = `"${song.quote}"`;
+            
+            audioPlayer.src = song.file;
+            progressBar.value = 0;
+            currentTimeEl.textContent = "0:00";
+            durationTimeEl.textContent = "0:00";
+            renderPlaylist();
+        }
+
+        function selectSong(index) {
+            currentTrackIndex = index;
+            loadSong(currentTrackIndex);
+            playAudio();
+        }
+
+        function playAudio() {
+            const playPromise = audioPlayer.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    isPlaying = true;
+                    updatePlayerUI();
+                }).catch(error => {
+                    // Fallback ramah jika file MP3 belum diupload ke GitHub / folder lokal
+                    isPlaying = false;
+                    updatePlayerUI();
+                    const currentFile = playlist[currentTrackIndex].file;
+                    showToast(
+                        "File Lagu Belum Ditemukan 🎵",
+                        `Pastikan kamu sudah meletakkan file "${currentFile}" di folder yang sama dengan index.html di GitHub ya!`
+                    );
+                });
+            }
+        }
+
+        function pauseAudio() {
+            audioPlayer.pause();
+            isPlaying = false;
+            updatePlayerUI();
+        }
+
+        function togglePlay() {
+            if (isPlaying) {
+                pauseAudio();
+            } else {
+                playAudio();
+            }
+        }
+
+        function nextSong() {
+            currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+            loadSong(currentTrackIndex);
+            playAudio();
+        }
+
+        function prevSong() {
+            currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+            loadSong(currentTrackIndex);
+            playAudio();
+        }
+
+        function updatePlayerUI() {
+            if (isPlaying) {
+                vinylDisc.classList.remove('vinyl-paused');
+                vinylDisc.classList.add('vinyl-spinning');
+                visualizer.classList.add('playing');
+                playPauseBtn.innerHTML = `<i data-lucide="pause" class="w-6 h-6 fill-current"></i>`;
+            } else {
+                vinylDisc.classList.remove('vinyl-spinning');
+                vinylDisc.classList.add('vinyl-paused');
+                visualizer.classList.remove('playing');
+                playPauseBtn.innerHTML = `<i data-lucide="play" class="w-6 h-6 fill-current"></i>`;
+            }
+            lucide.createIcons();
+            renderPlaylist();
+        }
+
+        // Update Progress Bar & Waktu
+        audioPlayer.addEventListener('timeupdate', () => {
+            if (audioPlayer.duration) {
+                const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+                progressBar.value = progress;
+                currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+                durationTimeEl.textContent = formatTime(audioPlayer.duration);
+            }
+        });
+
+        audioPlayer.addEventListener('ended', () => {
+            nextSong();
+        });
+
+        progressBar.addEventListener('input', () => {
+            if (audioPlayer.duration) {
+                const seekTime = (progressBar.value / 100) * audioPlayer.duration;
+                audioPlayer.currentTime = seekTime;
+            }
+        });
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00";
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        // Muat lagu pertama saat halaman dibuka
+        loadSong(0);
+
+
+        // =========================================================================
+        // 2. KARTU KELOPAK ALASAN INTERAKTIF
+        // =========================================================================
+        const reasonsData = [
+            {
+                icon: "sun",
+                front: "Kelopak Pertama: Kehangatanmu",
+                back: "Cara kamu peduli dan mendengarkan hal-hal kecil selalu membuat suasana hatiku terasa hangat dan tenang."
+            },
+            {
+                icon: "smile",
+                front: "Kelopak Kedua: Tawamu",
+                back: "Tawamu adalah suara paling menular di dunia. Sekali kamu tersenyum, semua beban pikiran serasa hilang begitu saja."
+            },
+            {
+                icon: "heart",
+                front: "Kelopak Ketiga: Ketulusanmu",
+                back: "Kamu tidak pernah berpura-pura menjadi orang lain. Ketulusan dan kebaikan hatimu adalah hal paling langka yang pernah kutemui."
+            },
+            {
+                icon: "sparkles",
+                front: "Kelopak Keempat: Kehadiranmu",
+                back: "Bahkan tanpa melakukan apa-apa, sekadar mengetahui kamu ada di duniaku sudah cukup membuatku bersyukur setiap hari."
+            }
+        ];
+
+        const reasonsGrid = document.getElementById('reasonsGrid');
+        reasonsData.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = "glass-card rounded-2xl p-5 cursor-pointer transition-all duration-300 hover:border-sunflower-gold hover:shadow-md select-none";
+            card.onclick = () => {
+                const backEl = document.getElementById(`reason-back-${idx}`);
+                const iconEl = document.getElementById(`reason-chevron-${idx}`);
+                const isHidden = backEl.classList.contains('hidden');
+                
+                if (isHidden) {
+                    backEl.classList.remove('hidden');
+                    iconEl.style.transform = 'rotate(180deg)';
+                } else {
+                    backEl.classList.add('hidden');
+                    iconEl.style.transform = 'rotate(0deg)';
+                }
+            };
+
+            card.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-sunflower-gold/25 flex items-center justify-center text-amber-700 shrink-0">
+                            <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-sunflower-brown">${item.front}</h3>
+                    </div>
+                    <i id="reason-chevron-${idx}" data-lucide="chevron-down" class="w-5 h-5 text-sunflower-brown/60 transition-transform duration-300"></i>
+                </div>
+                <p id="reason-back-${idx}" class="hidden mt-3 pt-3 border-t border-sunflower-gold/25 text-sm text-sunflower-brown/85 leading-relaxed">
+                    ${item.back}
+                </p>
+            `;
+            reasonsGrid.appendChild(card);
+        });
+        lucide.createIcons();
+
+
+        // =========================================================================
+        // 3. INTERAKSI GALERI FOTO & LIGHTBOX MODAL
+        // =========================================================================
+        function openPhotoModal(polaroidEl) {
+            const img = polaroidEl.querySelector('img');
+            const caption = polaroidEl.querySelector('p:nth-of-type(1)').textContent;
+            const subcaption = polaroidEl.querySelector('p:nth-of-type(2)').textContent;
+
+            document.getElementById('modalImg').src = img.src;
+            document.getElementById('modalCaption').textContent = caption;
+            document.getElementById('modalSubcaption').textContent = subcaption;
+
+            const modal = document.getElementById('photoModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePhotoModal() {
+            const modal = document.getElementById('photoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Fitur Pratinjau Foto Lokal (Agar user bisa langsung tes foto dari HP/PC)
+        function handlePreviewUpload(event) {
+            const files = event.target.files;
+            if (!files || files.length === 0) return;
+
+            for (let i = 0; i < Math.min(files.length, 3); i++) {
+                const reader = new FileReader();
+                const photoImg = document.getElementById(`photo-${i + 1}`);
+                reader.onload = function(e) {
+                    if (photoImg) {
+                        photoImg.src = e.target.result;
+                    }
+                };
+                reader.readAsDataURL(files[i]);
+            }
+
+            showToast(
+                "Pratinjau Foto Berhasil! 📸",
+                "Foto berhasil ditampilkan sementara. Untuk menyimpannya permanen di GitHub, simpan fotomu dengan nama foto1.jpg, foto2.jpg, foto3.jpg lalu ubah bagian src di kode HTML."
+            );
+        }
+
+
+        // =========================================================================
+        // 4. INTERAKSI SURAT & BUNGA MATAHARI
+        // =========================================================================
+        function toggleLetter() {
+            const content = document.getElementById('letterContent');
+            const btnText = document.getElementById('letterBtnText');
+            const isHidden = content.classList.contains('hidden');
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                btnText.textContent = "Tutup Surat";
+            } else {
+                content.classList.add('hidden');
+                btnText.textContent = "Buka Amplop Surat";
+            }
+        }
+
+        function bloomSunflower() {
+            // Tambah kelopak ekstra saat bunga diklik
+            for (let i = 0; i < 12; i++) {
+                petals.push(createPetal(true));
+            }
+            showToast("Untukmu 🌻", "Semoga harimu selalu secerah bunga matahari yang sedang mekar!");
+        }
+
+
+        // =========================================================================
+        // 5. TOAST NOTIFICATION HELPER
+        // =========================================================================
+        let toastTimeout;
+        function showToast(title, message) {
+            const toastBox = document.getElementById('toastBox');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+
+            toastBox.classList.remove('translate-y-24', 'opacity-0');
+            toastBox.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                hideToast();
+            }, 6500);
+        }
+
+        function hideToast() {
+            const toastBox = document.getElementById('toastBox');
+            toastBox.classList.add('translate-y-24', 'opacity-0');
+            toastBox.classList.remove('translate-y-0', 'opacity-100');
+        }
+
+
+        // =========================================================================
+        // 6. ANIMASI CANVAS: KELOPAK BUNGA MATAHARI BERGUGURAN
+        // =========================================================================
+        const canvas = document.getElementById('petalsCanvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const petalColors = ['#FFD166', '#F4B41A', '#F9C74F', '#F8961E'];
+
+        function createPetal(burst = false) {
+            return {
+                x: burst ? (canvas.width / 2 + (Math.random() - 0.5) * 200) : Math.random() * canvas.width,
+                y: burst ? (canvas.height * 0.3) : -20 - Math.random() * canvas.height,
+                size: 6 + Math.random() * 8,
+                speedY: 0.8 + Math.random() * 1.4,
+                speedX: (Math.random() - 0.5) * 1.2,
+                rotation: Math.random() * Math.PI * 2,
+                rotationSpeed: (Math.random() - 0.5) * 0.03,
+                color: petalColors[Math.floor(Math.random() * petalColors.length)],
+                opacity: 0.55 + Math.random() * 0.4
+            };
+        }
+
+        // Inisialisasi 28 kelopak lembut
+        for (let i = 0; i < 28; i++) {
+            petals.push(createPetal(false));
+        }
+
+        function animatePetals() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < petals.length; i++) {
+                const p = petals[i];
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.y * 0.015) * 0.5;
+                p.rotation += p.rotationSpeed;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.globalAlpha = p.opacity;
+                ctx.fillStyle = p.color;
+
+                // Gambar bentuk kelopak bunga matahari
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.size * 0.5, p.size * 1.3, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // Reset jika keluar layar bawah
+                if (p.y > canvas.height + 30) {
+                    if (petals.length > 35) {
+                        petals.splice(i, 1);
+                        i--;
+                    } else {
+                        petals[i] = createPetal(false);
+                        petals[i].y = -20;
+                    }
+                }
+            }
+
+            requestAnimationFrame(animatePetals);
+        }
+
+        window.onload = function() {
+            animatePetals();
+        };
+    </script>
+</body>
+</html>
+```
